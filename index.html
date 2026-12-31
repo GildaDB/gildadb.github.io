@@ -102,8 +102,8 @@ footer{background:#111;color:#fff;padding-block:28px!important}
 <p>A metà di ogni incontro c’è una pausa. Se vuoi, puoi mangiare al sacco negli spazi esterni.</p></div>
 </div></section>
 <section class="band" id="master"><h2>Vuoi fare da master o portare il tuo gruppo?</h2>
-<p>Se vuoi cimentarti come master, o hai già un gruppo e ti serve solo uno spazio dove giocare, chiedi agli organizzatori: ti aiuteranno loro. </p>
-<a class="btn main" id="modulo" hidden>Compila la scheda</a><p class="nota" id="nomod">Presto troverai qui il modulo per far comparire il tuo tavolo in questa pagina.</p></section>
+<p>Se vuoi cimentarti come master, o hai già un gruppo e ti serve solo uno spazio dove giocare, chiedi agli organizzatori: ti aiuteranno loro.</p>
+<p>Per fare da master serve l’iscrizione annuale a Liberamente ODV, riservata ai volontari attivi. Gli organizzatori ti spiegano come iscriverti e ti mandano la scheda per il tavolo.</p></section>
 </main>
 <footer class="band"><p>Gilda dei Bibliogiocatori, gruppo di Liberamente ODV</p>
 <p class="nota" style="margin-top:12px">Sito senza scopo di lucro, non affiliato agli editori dei giochi citati né sponsorizzato da loro. Nomi e marchi dei giochi appartengono ai rispettivi proprietari.</p></footer>
@@ -122,7 +122,6 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14p
 /* ============ CONFIGURAZIONE: l'unica parte da modificare ============
    CSV_URL      scheda "Pubblico" del foglio Google: File > Condividi > Pubblica sul web > CSV.
    ESEMPI_VISIBILI  true: senza foglio mostra i tavoli inventati. false: mostra "in arrivo".
-   MODULO_URL   modulo Google che i master compilano per il loro tavolo.
    COMMUNITY_URL  invito alla Taverna, con approvazione dei moderatori.
    GIORNATE     giorno, orario, luogo, nota (facoltativa).
    LUOGHI       nome del luogo e indirizzo.
@@ -132,7 +131,6 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14p
    tipo: rosso | giallo | verde | blu | wargame                              */
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQC1S2veUY1yrEJTeVAclZqwJ1YD5EgUIw-s-5oIGS31_h8OAYNxnERdNs2fVoisIHdKqXFZZHGvCOf/pub?gid=0&single=true&output=csv";
 const ESEMPI_VISIBILI = false;
-const MODULO_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdv_SeZuKLKD9VlwB5IV2GEM-GhQajBuncTeD2p10uBvuvwOA/viewform";
 const COMMUNITY_URL = "https://chat.whatsapp.com/HAVe2ZBo85B7GUeCgTYwGT";
 const GIORNATE = [
   ["Martedì",   "20:00–24:00", "Punto Gori"],
@@ -143,7 +141,7 @@ const GIORNATE = [
 ];
 const LUOGHI = [
   ["Punto Gori",     "Via degli Abeti 10, Firenze"],
-  ["BiblioteCaNova", "Via Chiusi 1, Firenze"],
+  ["BiblioteCaNova", "Via Chiusi 4/3 A, Firenze"],
 ];
 /* ==================================================================== */
 {
@@ -198,7 +196,7 @@ $("griglia").addEventListener("click",ev=>{const b=ev.target.closest("[data-id]"
 $("tipi").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){tipo=tipo==b.dataset.tipo?"":b.dataset.tipo;disegna()}});
 addEventListener("hashchange",rotta);
 $("filtri").addEventListener("input",disegna);$("filtri").addEventListener("submit",ev=>ev.preventDefault());
-for(const [u,a,n] of [[MODULO_URL,"modulo","nomod"],[COMMUNITY_URL,"entra","noent"]])if(url(u)){$(a).href=u;$(a).hidden=false;$(n).hidden=true}
+for(const [u,a,n] of [[COMMUNITY_URL,"entra","noent"]])if(url(u)){$(a).href=u;$(a).hidden=false;$(n).hidden=true}
 async function avvia(s){
  if(CSV_URL){$("conta").textContent="Carico i tavoli…";
   try{const r=await fetch(CSV_URL);if(!r.ok)throw 0;T=csv(await r.text())}

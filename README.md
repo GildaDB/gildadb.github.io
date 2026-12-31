@@ -10,8 +10,8 @@ Mostra giornate, luoghi e tavoli. Prenotazioni e date restano nella community Wh
 
 Non serve toccare questo repository. I tavoli arrivano dal foglio Google "GildaDB - Tavoli".
 
-1. Il master compila il modulo collegato al sito (pulsante "Compila la scheda").
-2. Un curatore controlla la riga nella scheda **Risposte** e scrive `sì` nella colonna **Approvato**.
+1. Un organizzatore manda al master il link del modulo. Il link non è sul sito, per evitare spam.
+2. Un curatore verifica che il master sia iscritto a Liberamente ODV, controlla la riga nella scheda **Risposte** e scrive `sì` nella colonna **Approvato**.
 3. Dopo qualche minuto il tavolo compare sul sito.
 
 | Cosa vuoi fare | Come |
@@ -29,7 +29,6 @@ Apri `index.html`, premi la matita e cerca `CONFIGURAZIONE`. Si modifica solo qu
 - `GIORNATE`: giorno, orario, luogo
 - `LUOGHI`: nome e indirizzo
 - `COMMUNITY_URL`: invito alla Taverna
-- `MODULO_URL`: modulo per i master
 - `CSV_URL`: scheda "Pubblico" del foglio, pubblicata sul web in formato CSV
 
 Mantieni virgolette e virgole. Il sito si aggiorna qualche minuto dopo il salvataggio. Se qualcosa si rompe, la versione precedente è nella cronologia del file (**History**).
