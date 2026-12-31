@@ -22,6 +22,8 @@ Non serve toccare questo repository. I tavoli arrivano dal foglio Google "GildaD
 
 Il nome del tavolo deve essere identico a quello del gruppo WhatsApp. La scheda **Pubblico** si compila da sola: non modificarla.
 
+**Attenzione:** nella scheda **Risposte** non eliminare, spostare o aggiungere colonne, nemmeno quelle vuote come "Nome e cognome". Il sito le legge in base alla posizione: se cambia, i tavoli spariscono o mostrano dati sbagliati. Per lo stesso motivo non aggiungere domande al modulo. Se succede, annulla la modifica dalla cronologia delle versioni del foglio.
+
 ## Cambiare giornate, luoghi e collegamenti
 
 Apri `index.html`, premi la matita e cerca `CONFIGURAZIONE`. Si modifica solo quel blocco:
