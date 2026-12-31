@@ -1,2 +1,46 @@
-# gildadb.github.io
-Sito Gilda dei Bibliogiocatori
+# Gilda dei Bibliogiocatori
+
+Sito della Gilda dei Bibliogiocatori, il gruppo di gioco di ruolo e wargame di Liberamente ODV (Firenze).
+
+**Sito:** https://gildadb.github.io
+
+Mostra giornate, luoghi e tavoli. Prenotazioni e date restano nella community WhatsApp.
+
+## Aggiornare i tavoli
+
+Non serve toccare questo repository. I tavoli arrivano dal foglio Google "GildaDB - Tavoli".
+
+1. Il master compila il modulo collegato al sito (pulsante "Compila la scheda").
+2. Un curatore controlla la riga nella scheda **Risposte** e scrive `sì` nella colonna **Approvato**.
+3. Dopo qualche minuto il tavolo compare sul sito.
+
+| Cosa vuoi fare | Come |
+| --- | --- |
+| Cambiare il colore di un tavolo | Modifica "Tipo di gioco" nella sua riga approvata più recente, copiando il testo esatto di una delle opzioni del modulo |
+| Modificare un tavolo | Correggi la riga, oppure fai ricompilare il modulo con lo stesso nome e approva la nuova riga |
+| Togliere un tavolo | Cancella `sì` da tutte le righe con quel nome |
+
+Il nome del tavolo deve essere identico a quello del gruppo WhatsApp. La scheda **Pubblico** si compila da sola: non modificarla.
+
+## Cambiare giornate, luoghi e collegamenti
+
+Apri `index.html`, premi la matita e cerca `CONFIGURAZIONE`. Si modifica solo quel blocco:
+
+- `GIORNATE`: giorno, orario, luogo
+- `LUOGHI`: nome e indirizzo
+- `COMMUNITY_URL`: invito alla Taverna
+- `MODULO_URL`: modulo per i master
+- `CSV_URL`: scheda "Pubblico" del foglio, pubblicata sul web in formato CSV
+
+Mantieni virgolette e virgole. Il sito si aggiorna qualche minuto dopo il salvataggio. Se qualcosa si rompe, la versione precedente è nella cronologia del file (**History**).
+
+## File
+
+- `index.html`: tutto il sito
+- `fonts/`: caratteri Figtree e Marcellus, con licenza SIL Open Font License 1.1
+
+## Diritti
+
+© Gilda dei Bibliogiocatori. Logo, testi e codice del sito: tutti i diritti riservati. I testi dei tavoli appartengono ai rispettivi autori.
+
+Sito senza scopo di lucro, non affiliato agli editori dei giochi citati né sponsorizzato da loro. Nomi e marchi dei giochi appartengono ai rispettivi proprietari.
