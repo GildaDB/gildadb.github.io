@@ -20,7 +20,7 @@ Non serve toccare questo repository. I tavoli arrivano dal foglio Google "GildaD
 | Modificare un tavolo | Correggi la riga, oppure fai ricompilare il modulo con lo stesso nome e approva la nuova riga |
 | Togliere un tavolo | Cancella `sì` da tutte le righe con quel nome |
 
-Il nome del tavolo deve essere identico a quello del gruppo WhatsApp. La scheda **Pubblico** si compila da sola: non modificarla.
+Il nome del tavolo deve essere identico a quello del gruppo WhatsApp. Se non può esserlo, indica il nome del gruppo in `GRUPPI` (vedi sotto). La scheda **Pubblico** si compila da sola: non modificarla.
 
 **Attenzione:** nella scheda **Risposte** non eliminare, spostare o aggiungere colonne, nemmeno quelle vuote come "Nome e cognome". Il sito le legge in base alla posizione: se cambia, i tavoli spariscono o mostrano dati sbagliati. Per lo stesso motivo non aggiungere domande al modulo. Se succede, annulla la modifica dalla cronologia delle versioni del foglio.
 
@@ -30,6 +30,7 @@ Apri `index.html`, premi la matita e cerca `CONFIGURAZIONE`. Si modifica solo qu
 
 - `GIORNATE`: giorno, orario, luogo
 - `LUOGHI`: nome e indirizzo
+- `GRUPPI`: tavoli il cui gruppo WhatsApp ha un nome diverso dal titolo, per esempio due tavoli che usano la stessa chat
 - `COMMUNITY_URL`: invito alla Taverna
 - `CSV_URL`: scheda "Pubblico" del foglio, pubblicata sul web in formato CSV
 

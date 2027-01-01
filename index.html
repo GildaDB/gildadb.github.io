@@ -94,7 +94,7 @@ footer{background:#111;color:#fff;padding-block:28px!important}
 <section class="band" id="partecipa"><h2>Come partecipare</h2><div class="due">
 <div><h3>Nella community WhatsApp</h3><ol>
 <li>Chiedi di entrare in Taverna, il gruppo dove si fanno due chiacchiere. Un moderatore approva la richiesta.</li>
-<li>Trova il gruppo del tavolo che ti interessa: ha lo stesso nome e lo stesso colore che vedi qui.</li>
+<li>Trova il gruppo del tavolo che ti interessa: il nome esatto è nella sua scheda, il colore è lo stesso che vedi qui.</li>
 <li>Guarda in Bacheca il programma degli incontri e prenota nella community.</li></ol>
 <a class="btn main" id="entra" hidden>Chiedi di entrare in Taverna</a><p class="nota" id="noent">Il collegamento per entrare sarà attivo alla pubblicazione.</p></div>
 <div><h3>Cosa portare</h3><ul>
@@ -145,6 +145,12 @@ const LUOGHI = [
   ["BiblioteCaNova", "Via Chiusi 4/3 A, Firenze"],
   ["L’Arcipelago",   "Via Aretina 40a, Firenze"],
 ];
+// Solo per i tavoli il cui gruppo WhatsApp ha un nome diverso dal titolo: "titolo": "nome del gruppo"
+const GRUPPI = {
+  "Eroi delle Terre di Confine": "Eroi Terre di Confine - D&D 5.5e",
+  "Piccoli e Grandi Eroi": "Eroi Terre di Confine - D&D 5.5e",
+  "Terre di Adamastos": "Terre di Adamastos OSR",
+};
 /* ==================================================================== */
 {
 const TIPI={
@@ -188,7 +194,7 @@ function disegna(){const q=$("q").value.trim().toLowerCase(),s=$("sis").value;
 function apri(id){const t=T.find(x=>x.id==id),d=$("scheda");if(!t){if(d.open)d.close();return}
  aperta=id;
  const voci=[["Sistema",t.sistema],["Master",t.master],["Cadenza",t.cadenza],["Giocatori",t.giocatori&&"Fino a "+t.giocatori],["Esperienza",t.esperienza],["Tono",t.tono],["Temi sensibili",t.temi]].filter(x=>x[1]);
- d.innerHTML=`<div class="dh ${t.tipo}-c"><button type="button" id="chiudi">Chiudi</button>${segno(t)}<h2 id="dt">${e(t.titolo)}</h2><p>${e(t.presentazione)}</p></div><div class="db"><dl>${voci.map(([a,b])=>`<div><dt>${a}</dt><dd>${e(b)}</dd></div>`).join("")}</dl>${t.lore?`<div><h3>La storia</h3><p>${e(t.lore)}</p></div>`:""}${t.canon?`<div><h3>Il canon</h3><p>${e(t.canon)}</p></div>`:""}<p class="wa">${TIPI[t.tipo][2]}${t.tipo=="rosso"?"":`<br>Il gruppo si chiama <b>${e(t.titolo)}</b>.`}</p></div>`;
+ d.innerHTML=`<div class="dh ${t.tipo}-c"><button type="button" id="chiudi">Chiudi</button>${segno(t)}<h2 id="dt">${e(t.titolo)}</h2><p>${e(t.presentazione)}</p></div><div class="db"><dl>${voci.map(([a,b])=>`<div><dt>${a}</dt><dd>${e(b)}</dd></div>`).join("")}</dl>${t.lore?`<div><h3>La storia</h3><p>${e(t.lore)}</p></div>`:""}${t.canon?`<div><h3>Il canon</h3><p>${e(t.canon)}</p></div>`:""}<p class="wa">${TIPI[t.tipo][2]}${t.tipo=="rosso"?"":`<br>Il gruppo si chiama <b>${e(Object.hasOwn(GRUPPI,t.titolo)?GRUPPI[t.titolo]:t.titolo)}</b>.`}</p></div>`;
  $("chiudi").onclick=()=>d.close();
  if(!d.open)d.showModal();d.scrollTop=0}
 const rotta=()=>apri(location.hash.slice(1));
