@@ -24,12 +24,24 @@ Il nome del tavolo deve essere identico a quello del gruppo WhatsApp. Se non pu√
 
 **Attenzione:** nella scheda **Risposte** non eliminare, spostare o aggiungere colonne, nemmeno quelle vuote come "Nome e cognome". Il sito le legge in base alla posizione: se cambia, i tavoli spariscono o mostrano dati sbagliati. Per lo stesso motivo non aggiungere domande al modulo. Se succede, annulla la modifica dalla cronologia delle versioni del foglio.
 
+## Programma delle partite
+
+Il sito mostra le partite da oggi in avanti, leggendo la scheda **Programma** dello stesso foglio. Uno script Google la compila ogni domenica sera dal planning su OneDrive.
+
+1. Ogni mese, nella scheda **Link planning**, aggiungi una riga con mese e anno (per esempio `Febbraio 2027`) e il link del nuovo planning.
+2. Nella scheda **Nomi tavoli** completa nome e colore dei giochi nuovi, che lo script aggiunge in fondo.
+3. Per aggiornare subito, senza aspettare domenica, esegui la funzione `sincronizza` dello script.
+
+Pubblicate sul web devono restare **solo** le schede Pubblico e Programma.
+
 ## Cambiare giornate, luoghi e collegamenti
 
 Apri `index.html`, premi la matita e cerca `CONFIGURAZIONE`. Si modifica solo quel blocco:
 
 - `GIORNATE`: giorno, orario, luogo
 - `LUOGHI`: nome e indirizzo
+- `PROGRAMMA_URL`: scheda "Programma" del foglio, pubblicata sul web in formato CSV
+- `SEDI`: abbreviazioni dei luoghi usate nel planning
 - `GRUPPI`: tavoli il cui gruppo WhatsApp ha un nome diverso dal titolo, per esempio due tavoli che usano la stessa chat
 - `COMMUNITY_URL`: invito alla Taverna
 - `CSV_URL`: scheda "Pubblico" del foglio, pubblicata sul web in formato CSV

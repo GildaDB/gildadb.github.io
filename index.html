@@ -37,7 +37,7 @@ button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-conten
 @media(max-width:640px){.hero{grid-template-columns:minmax(0,1fr);gap:16px}.hero svg{order:-1;width:min(72%,270px)}}
 </style>
 <header class="band top">
-<nav aria-label="Sezioni"><a href="#giornate">Giornate</a><a href="#tavoli">Tavoli</a><a href="#partecipa">Partecipare</a><a href="#master">Per i master</a></nav>
+<nav aria-label="Sezioni"><a href="#giornate">Giornate</a><a href="#programma">Programma</a><a href="#tavoli">Tavoli</a><a href="#partecipa">Partecipare</a><a href="#master">Per i master</a></nav>
 <div class="hero"><div>
 <h1>Giochiamo di ruolo dal vivo, ogni settimana, a Firenze</h1>
 <p>Campagne, avventure di una sera e wargame, da lunedì a sabato. Scopri i tavoli della Gilda e scegli da dove cominciare.</p>
@@ -59,6 +59,19 @@ button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-conten
 <ul class="gg" id="gg"></ul>
 <div class="luo" id="luo"></div>
 <p>Sono le giornate abituali. Il programma degli incontri esce in Bacheca, nella community WhatsApp, ogni domenica e ogni giorno di gioco.</p></section>
+
+<style>
+#programma{background:#cfe0da;display:grid;gap:22px}.pf{display:grid;grid-template-columns:2fr 1fr;gap:10px;max-width:720px}.pf label{display:grid;gap:5px;font-weight:600;font-size:15px}.pf select{width:100%}
+#pout{display:grid;gap:34px}.sett{display:grid;gap:12px}.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px 12px}
+.pd{border-top:3px solid var(--ink);padding-top:10px;display:grid;gap:8px;align-content:start}.pd h4{font:400 23px/1.1 Marcellus,Georgia,serif;margin:0}.pd p{font-size:15px}
+.pt{display:block;background:var(--carta);border-radius:3px 8px 8px 3px;padding:11px 12px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;text-decoration:none}.pt small,.pt span{display:block;font-weight:400;font-size:14px;margin-top:3px}.pt span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.pg{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.pf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="programma"><h2>Il programma</h2>
+<p>Le prossime partite. Si aggiorna ogni domenica sera: le variazioni dell’ultimo minuto sono in Bacheca, nella community WhatsApp.</p>
+<form class="pf" id="pf" hidden><label for="ptav">Tavolo<select id="ptav"><option value="">Tutti i tavoli</option></select></label>
+<label for="psede">Luogo<select id="psede"><option value="">Tutti</option></select></label></form>
+<p class="nota" id="pconta" aria-live="polite">Carico il programma…</p><div id="pout"></div></section>
 
 <style>
 #tavoli{display:grid;gap:22px}
@@ -122,6 +135,8 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14p
 /* ============ CONFIGURAZIONE: l'unica parte da modificare ============
    CSV_URL      scheda "Pubblico" del foglio Google: File > Condividi > Pubblica sul web > CSV.
    ESEMPI_VISIBILI  true: senza foglio mostra i tavoli inventati. false: mostra "in arrivo".
+   PROGRAMMA_URL  scheda "Programma" dello stesso foglio, pubblicata sul web in CSV.
+   SEDI         come il planning abbrevia i luoghi, e il nome da mostrare.
    COMMUNITY_URL  invito alla Taverna, con approvazione dei moderatori.
    GIORNATE     giorno, orario, luogo, nota (facoltativa).
    LUOGHI       nome del luogo e indirizzo.
@@ -131,6 +146,8 @@ dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14p
    tipo: rosso | giallo | verde | blu | wargame                              */
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQC1S2veUY1yrEJTeVAclZqwJ1YD5EgUIw-s-5oIGS31_h8OAYNxnERdNs2fVoisIHdKqXFZZHGvCOf/pub?gid=0&single=true&output=csv";
 const ESEMPI_VISIBILI = false;
+const PROGRAMMA_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQC1S2veUY1yrEJTeVAclZqwJ1YD5EgUIw-s-5oIGS31_h8OAYNxnERdNs2fVoisIHdKqXFZZHGvCOf/pub?gid=1860868930&single=true&output=csv";
+const SEDI = { GORI: "Punto Gori", CANOVA: "BiblioteCaNova", ARCIPELAGO: "L’Arcipelago" };
 const COMMUNITY_URL = "https://chat.whatsapp.com/HAVe2ZBo85B7GUeCgTYwGT";
 const GIORNATE = [
   ["Lunedì",    "20:00–24:00", "L’Arcipelago", "A settimane alterne"],
@@ -198,7 +215,7 @@ function apri(id){const t=T.find(x=>x.id==id),d=$("scheda");if(!t){if(d.open)d.c
  $("chiudi").onclick=()=>d.close();
  if(!d.open)d.showModal();d.scrollTop=0}
 const rotta=()=>apri(location.hash.slice(1));
-$("scheda").addEventListener("close",()=>{if(location.hash=="#"+aperta)history.replaceState(null,"","#tavoli");aperta=""});
+$("scheda").addEventListener("close",()=>{if(location.hash=="#"+aperta)history.replaceState(null,"",location.pathname);aperta=""});
 $("scheda").addEventListener("click",ev=>{if(ev.target==$("scheda"))$("scheda").close()});
 $("griglia").addEventListener("click",ev=>{const b=ev.target.closest("[data-id]");if(b){if(location.hash=="#"+b.dataset.id)apri(b.dataset.id);else location.hash=b.dataset.id}});
 $("tipi").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){tipo=tipo==b.dataset.tipo?"":b.dataset.tipo;disegna()}});
@@ -215,7 +232,26 @@ async function avvia(s){
  for(const x of [...new Set(T.map(t=>t.sistema))].sort())$("sis").add(new Option(x,x));
  if(s?.g){$("q").value=s.g[0];$("sis").value=s.g[1];tipo=s.g[2]}
  disegna();if(!T.length){$("filtri").hidden=$("tipi").hidden=true;$("conta").textContent="Le schede dei tavoli sono in arrivo. Intanto trovi il programma in Bacheca, nella community WhatsApp."}rotta()}
+let P=[];
+async function programma(){
+ try{const r=await fetch(PROGRAMMA_URL);if(!r.ok)throw 0;P=csv(await r.text())}
+ catch{$("pconta").textContent="Non riesco a caricare il programma. Lo trovi in Bacheca, nella community WhatsApp.";return}
+ const o=new Date(),oggi=[o.getFullYear(),String(o.getMonth()+1).padStart(2,"0"),String(o.getDate()).padStart(2,"0")].join("-");
+ P=P.filter(p=>/^\d{4}-\d\d-\d\d$/.test(p.data)&&p.gioco&&p.data>=oggi).map(p=>{const t=T.find(t=>t.titolo.toLowerCase()==p.gioco.toLowerCase()),[a,m,g]=p.data.split("-").map(Number);
+  return{...p,d:new Date(a,m-1,g),sede:Object.hasOwn(SEDI,p.luogo)?SEDI[p.luogo]:p.luogo,t,tipo:t?t.tipo:Object.hasOwn(TIPI,p.tipo)?p.tipo:""}});
+ if(!P.length){$("pconta").textContent="Il prossimo programma non è ancora uscito. Guarda in Bacheca, nella community WhatsApp.";return}
+ for(const x of [...new Set(P.map(p=>p.gioco))].sort((a,b)=>a.localeCompare(b,"it")))$("ptav").add(new Option(x,x));
+ for(const x of new Set(P.map(p=>p.sede)))$("psede").add(new Option(x,x));
+ $("pf").hidden=false;disegnaProgramma()}
+function disegnaProgramma(){const t=$("ptav").value,l=$("psede").value,v=P.filter(p=>(!t||p.gioco==t)&&(!l||p.sede==l));
+ const gm=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long"}),sett=new Map();
+ for(const p of v){const a=new Date(p.d);a.setDate(a.getDate()-(a.getDay()+6)%7);const k=+a;if(!sett.has(k))sett.set(k,new Map());const s=sett.get(k),q=p.data+p.sede;if(!s.has(q))s.set(q,[]);s.get(q).push(p)}
+ $("pconta").textContent=v.length?`${v.length} ${v.length==1?"partita":"partite"} in programma`:"Nessuna partita con questi filtri.";
+ const breve={rosso:"Al completo",giallo:"Posti disponibili"};
+ $("pout").innerHTML=[...sett].map(([k,s])=>{const a=new Date(k),b=new Date(k);b.setDate(b.getDate()+6);
+  return`<div class="sett"><h3>Dal ${gm(a)} al ${gm(b)}</h3><div class="pg">${[...s.values()].map(q=>`<div class="pd"><h4>${e(q[0].giorno)} ${q[0].d.getDate()}</h4><p>${e(q[0].sede)}<br>${e((GIORNATE.find(g=>g[0]==q[0].giorno)||[])[1]||"")}</p>${q.map(p=>{const c=`${e(p.gioco)}<small>${p.tipo?breve[p.tipo]||TIPI[p.tipo][0]:""}</small>`,k=p.tipo?p.tipo+"-c":"";return p.t?`<a class="pt ${k}" href="#${p.t.id}">${c}<span>Apri la scheda</span></a>`:`<div class="pt ${k}">${c}</div>`}).join("")}</div>`).join("")}</div></div>`}).join("")}
+$("pf").addEventListener("input",disegnaProgramma);$("pf").addEventListener("submit",ev=>ev.preventDefault());
 const H=window.claude?.hot;H?.snapshot?.(()=>({g:[$("q").value,$("sis").value,tipo]}));
-H?.ready?H.ready(avvia):avvia(H?.data);
+const via=async s=>{await avvia(s);programma()};H?.ready?H.ready(via):via(H?.data);
 }
 </script></body></html>
